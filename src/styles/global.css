@@ -4,34 +4,71 @@
 
 @theme {
   --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", Times, serif;
-  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Montserrat", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
-  --color-dark-bg: #0F1115;
-  --color-dark-card: #181B22;
-  --color-dark-text: #F2F0EB;
+  /* Brand Palette Tokens */
+  --color-cream: #FAF3EA;
+  --color-white: #FFFFFF;
+  --color-blush: #F2C9C4;
+  --color-rose: #B5545F;
+  --color-rose-dark: #9E4450;
+  --color-charcoal: #2E2A2B;
+  --color-muted: #6B6264;
+  --color-sand: #E8DDD3;
+  --color-sage: #A9B8A0;
+  --color-gold: #C9A15C;
+}
 
-  --color-light-bg: #FAF8F4;
-  --color-light-card: #FFFFFF;
-  --color-light-text: #1A1C22;
+:root {
+  --wg-bg: #FAF3EA;
+  --wg-surface: #FFFFFF;
+  --wg-soft: #F2C9C4;
+  --wg-text: #2E2A2B;
+  --wg-muted: #6B6264;
+  --wg-border: #E8DDD3;
+  --wg-btn: #B5545F;
+  --wg-btn-hover: #9E4450;
+  --wg-btn-text: #FFFFFF;
+  --wg-link: #9E4450;
+  --wg-sage: #A9B8A0;
+  --wg-gold: #C9A15C;
+  --wg-footer-bg: #2E2A2B;
+  --wg-footer-text: #FAF3EA;
+  --wg-footer-muted: #D8CEC6;
+  --wg-footer-border: rgba(250, 243, 234, 0.16);
+  --wg-card-shadow: 0 2px 12px rgba(46, 42, 43, 0.05);
+  --wg-card-shadow-hover: 0 8px 24px rgba(46, 42, 43, 0.09);
+}
 
-  --color-gold: #E8C9A0;
-  --color-gold-hover: #DFBA88;
-  --color-powder-blue: #9BB8E8;
-  --color-powder-blue-light: #4F6FAE;
+html.dark {
+  color-scheme: dark;
+  --wg-bg: #1D1A1B;
+  --wg-surface: #272224;
+  --wg-soft: #3A2A2D;
+  --wg-text: #FAF3EA;
+  --wg-muted: #CFC4C0;
+  --wg-border: #3F3739;
+  --wg-btn: #B5545F;
+  --wg-btn-hover: #9E4450;
+  --wg-btn-text: #FFFFFF;
+  --wg-link: #F2C9C4;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
     scroll-behavior: smooth;
-    background-color: #FAF8F4;
-    color: #1A1C22;
+    background-color: var(--wg-bg);
+    color: var(--wg-text);
   }
 
-  html.dark {
-    color-scheme: dark;
-    background-color: #0F1115;
-    color: #F2F0EB;
+  body {
+    font-size: 1rem;
+    line-height: 1.6;
+    background-color: var(--wg-bg);
+    color: var(--wg-text);
   }
 
   h1, h2, h3, .font-display {
@@ -39,7 +76,40 @@
   }
 }
 
-/* Custom scrollbar for subtle dark/light polish */
+/* Reusable semantic utilities backed by design tokens */
+.wg-card {
+  background-color: var(--wg-surface);
+  border: 1px solid var(--wg-border);
+  border-radius: 12px;
+  box-shadow: var(--wg-card-shadow);
+}
+
+.wg-card-hover:hover {
+  box-shadow: var(--wg-card-shadow-hover);
+}
+
+.wg-btn-primary {
+  background-color: var(--wg-btn);
+  color: var(--wg-btn-text);
+  border-radius: 9999px;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.wg-btn-primary:hover {
+  background-color: var(--wg-btn-hover);
+}
+
+.wg-label {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -50,10 +120,10 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(155, 184, 232, 0.25);
+  background: rgba(181, 84, 95, 0.25);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(232, 201, 160, 0.5);
+  background: rgba(158, 68, 80, 0.45);
 }

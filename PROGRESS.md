@@ -31,6 +31,7 @@
 - **Admin Email & Password Auth:** Replaced Google Sign-In on `/admin` (`src/lib/admin.ts`, `src/pages/admin.astro`) with an Email & Password sign-in form (sign-in only, enforced against `PUBLIC_ADMIN_EMAIL` and `firestore.rules`).
 - **Footer Pinterest Link:** Updated `src/components/Footer.astro` and `.env` to link to `https://in.pinterest.com/glossgallerybeauty`.
 - **Clickable Product Categories:** Linked the category labels on product detail pages (`src/pages/product/[slug].astro`), product cards (`src/components/ProductCard.astro`), and wishlist cards (`src/pages/wishlist.astro`) to `/category/[category]`.
+- **Admin Error Privacy:** Updated `src/lib/admin.ts` so failed admin login attempts show a generic `"Access denied. This account is not authorized for admin access."` message instead of revealing the admin email.
 - **Wishlist Login Requirement:** Removed `localStorage` wishlist saving; tapping the heart/`Save` button while signed out now prompts login and saves directly to Firestore `users/{uid}` after sign-in.
 - **Email & Password + Google Auth:** Updated `src/lib/wishlist.ts`, `src/components/WishlistModals.astro`, and `src/pages/wishlist.astro` to support both Email/Password (`Sign in` & `Create account`) and `Continue with Google`.
 - **Button Text:** Replaced `"Shop now"` on the Home hero banner with `"View Product"`.

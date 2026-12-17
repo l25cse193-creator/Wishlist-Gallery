@@ -3,11 +3,11 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import { BADGES, CATEGORIES, PRICE_TIERS } from '@/types/product';
 ---
 
-<BaseLayout title="Admin — Gloss Gallery" noindex={true} hideNewsletterPopup={true}>
+<BaseLayout title="Admin — Wishlist Gallery" noindex={true} hideNewsletterPopup={true}>
   <section class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
     <!-- Auth Gate -->
-    <div id="admin-auth-gate" class="mx-auto max-w-md rounded-3xl border border-black/10 bg-white p-8 shadow-sm dark:border-white/10 dark:bg-[#181B22]">
-      <h1 class="text-center font-display text-2xl font-semibold">Gloss Gallery Admin</h1>
+    <div id="admin-auth-gate" class="wg-card mx-auto max-w-md p-8">
+      <h1 class="text-center font-display text-2xl font-bold text-[var(--wg-text)]">Wishlist Gallery Admin</h1>
       <p id="admin-auth-subtitle" class="mt-2 text-center text-sm text-[#1A1C22]/75 dark:text-[#F2F0EB]/75">
         Sign in with your authorized admin email and password to manage products and visitor suggestions.
       </p>
@@ -38,7 +38,7 @@ import { BADGES, CATEGORIES, PRICE_TIERS } from '@/types/product';
         <button
           id="admin-signin-btn"
           type="submit"
-          class="mt-2 h-12 w-full rounded-xl bg-[#E8C9A0] px-5 text-sm font-semibold text-[#1A1C22] hover:bg-[#DFBA88] cursor-pointer"
+          class="wg-btn-primary mt-2 h-12 w-full px-5 text-sm cursor-pointer"
         >
           Sign in
         </button>
@@ -673,7 +673,7 @@ import { BADGES, CATEGORIES, PRICE_TIERS } from '@/types/product';
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `gloss-gallery-products-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `wishlist-gallery-products-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
   });

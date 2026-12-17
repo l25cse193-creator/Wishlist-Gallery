@@ -11,14 +11,14 @@ export async function getStaticPaths() {
       params: { collection: 'top-picks' },
       props: {
         title: 'Top Picks',
-        subtitle: "Editor's Picks and featured standouts across every category.",
+        subtitle: 'Staff Picks and featured standouts across every category.',
         products: products.filter((p) => p.badge === "Editor's Pick" || p.featured),
       },
     },
     {
       params: { collection: 'best-rated' },
       props: {
-        title: 'Best Rated',
+        title: 'Popular Picks',
         subtitle: 'Reader favorites and most-loved everyday essentials.',
         products: products.filter((p) => p.badge === 'Top Rated'),
       },
@@ -45,6 +45,6 @@ export async function getStaticPaths() {
 const { title, subtitle, products } = Astro.props;
 ---
 
-<BaseLayout title={`${title} — Gloss Gallery`} description={subtitle}>
+<BaseLayout title={`${title} — Wishlist Gallery`} description={subtitle}>
   <FilterSortGrid title={title} subtitle={subtitle} products={products} />
 </BaseLayout>

@@ -4,20 +4,20 @@ const contactEmail = import.meta.env.PUBLIC_CONTACT_EMAIL || 'hello@glossgallery
 ---
 
 <BaseLayout
-  title="Contact — Gloss Gallery"
-  description="Get in touch with Gloss Gallery via email."
+  title="Contact — Wishlist Gallery"
+  description="Get in touch with Wishlist Gallery via email."
 >
   <section class="mx-auto max-w-2xl px-4 py-12 sm:px-6">
-    <h1 class="font-display text-3xl font-semibold sm:text-4xl">Contact Us</h1>
-    <p class="mt-3 text-sm leading-relaxed text-[#1A1C22]/80 dark:text-[#F2F0EB]/80">
-      Have a question, feedback, or partnership inquiry? Reach us directly by email:
+    <h1 class="font-display text-3xl font-bold text-[var(--wg-text)] sm:text-4xl">Contact Us</h1>
+    <p class="mt-3 text-sm leading-relaxed text-[var(--wg-muted)]">
+      Have a question, feedback, or inquiry? Reach us directly by email:
     </p>
 
-    <div class="mt-6 rounded-2xl border border-black/10 bg-white p-6 dark:border-white/10 dark:bg-[#181B22]">
-      <p class="text-xs font-semibold uppercase tracking-wider text-[#4F6FAE] dark:text-[#9BB8E8]">Email</p>
+    <div class="wg-card mt-6 p-6">
+      <p class="wg-label font-semibold text-[var(--wg-link)]">Email</p>
       <a
         href={`mailto:${contactEmail}`}
-        class="mt-1 inline-block font-display text-xl font-semibold text-[#1A1C22] hover:underline dark:text-[#F2F0EB]"
+        class="mt-1 inline-block font-display text-xl font-semibold text-[var(--wg-text)] hover:underline"
       >
         {contactEmail}
       </a>

@@ -16,30 +16,30 @@ const categories = getCategoriesFromProducts(products);
 ---
 
 <BaseLayout
-  title="Gloss Gallery — Curated Aesthetic Amazon Finds"
-  description="Browse curated Amazon finds across home, beauty, tech, and lifestyle. Handpicked editorial favorites with zero clutter."
+  title="Wishlist Gallery | Useful, Affordable Finds"
+  description="Useful, affordable finds for everyday life. Curated beauty, watch and home picks, chosen so you don't have to scroll."
 >
   <!-- Hero Rotating Swiper Banner -->
   <section class="mx-auto max-w-7xl px-4 pt-5 sm:px-6">
-    <div class="swiper hero-swiper overflow-hidden rounded-3xl border border-black/10 bg-[#181B22] shadow-lg dark:border-white/10">
+    <div class="swiper hero-swiper overflow-hidden rounded-xl border border-[var(--wg-border)] bg-[var(--wg-soft)]/45 shadow-xs">
       <div class="swiper-wrapper">
         {bannerSlides.map((slide) => (
           <div class="swiper-slide">
             <div class="grid min-h-[320px] items-center gap-6 p-6 sm:min-h-[380px] sm:grid-cols-2 sm:p-10 lg:p-12">
-              <div class="space-y-4 text-[#F2F0EB]">
-                <span class="inline-block rounded-full bg-[#E8C9A0] px-3 py-1 text-xs font-semibold text-[#1A1C22]">
-                  {slide.badge !== 'none' ? slide.badge : 'Featured Find'}
+              <div class="space-y-4 text-[var(--wg-text)]">
+                <span class="wg-label inline-block rounded-full bg-[var(--wg-surface)] px-3 py-1 font-semibold text-[var(--wg-text)] border border-[var(--wg-border)]">
+                  {slide.badge !== 'none' ? (slide.badge === "Editor's Pick" ? 'Staff Pick' : slide.badge) : 'Featured Find'}
                 </span>
-                <h1 class="font-display text-2xl font-semibold leading-tight sm:text-4xl">
+                <h1 class="font-display text-2xl font-bold leading-tight sm:text-4xl">
                   {slide.title}
                 </h1>
-                <p class="max-w-md text-sm leading-relaxed text-[#F2F0EB]/80 sm:text-base">
+                <p class="max-w-md text-sm leading-relaxed text-[var(--wg-muted)] sm:text-base">
                   {slide.description}
                 </p>
                 <div class="pt-1">
                   <a
                     href={`/product/${slide.slug}`}
-                    class="inline-flex h-11 items-center gap-2 rounded-xl bg-[#E8C9A0] px-6 text-sm font-semibold text-[#1A1C22] transition-colors hover:bg-[#DFBA88]"
+                    class="wg-btn-primary inline-flex h-11 items-center gap-2 px-6 text-sm"
                   >
                     <span>View Product</span>
                     <ArrowRight class="h-4 w-4" />
@@ -47,7 +47,7 @@ const categories = getCategoriesFromProducts(products);
                 </div>
               </div>
               <div class="flex justify-center">
-                <a href={`/product/${slide.slug}`} class="block w-full max-w-xs overflow-hidden rounded-2xl border border-white/10 bg-black/20">
+                <a href={`/product/${slide.slug}`} class="wg-card block w-full max-w-xs overflow-hidden">
                   <img
                     src={slide.images[0]}
                     alt={slide.title}
@@ -68,8 +68,8 @@ const categories = getCategoriesFromProducts(products);
     {topPicks.length > 0 && (
       <section>
         <div class="mb-5 flex items-center justify-between">
-          <h2 class="font-display text-2xl font-semibold text-[#1A1C22] dark:text-[#F2F0EB]">Top Picks</h2>
-          <a href="/collections/top-picks" class="text-sm font-medium text-[#4F6FAE] hover:underline dark:text-[#9BB8E8]">
+          <h2 class="font-display text-2xl font-bold text-[var(--wg-text)]">Top Picks</h2>
+          <a href="/collections/top-picks" class="text-sm font-medium text-[var(--wg-link)] hover:underline">
             View all
           </a>
         </div>
@@ -79,12 +79,12 @@ const categories = getCategoriesFromProducts(products);
       </section>
     )}
 
-    <!-- Best Rated -->
+    <!-- Popular Picks -->
     {bestRated.length > 0 && (
       <section>
         <div class="mb-5 flex items-center justify-between">
-          <h2 class="font-display text-2xl font-semibold text-[#1A1C22] dark:text-[#F2F0EB]">Best Rated</h2>
-          <a href="/collections/best-rated" class="text-sm font-medium text-[#4F6FAE] hover:underline dark:text-[#9BB8E8]">
+          <h2 class="font-display text-2xl font-bold text-[var(--wg-text)]">Popular Picks</h2>
+          <a href="/collections/best-rated" class="text-sm font-medium text-[var(--wg-link)] hover:underline">
             View all
           </a>
         </div>
@@ -99,10 +99,10 @@ const categories = getCategoriesFromProducts(products);
       <section>
         <div class="mb-5 flex items-center justify-between">
           <div>
-            <h2 class="font-display text-2xl font-semibold text-[#1A1C22] dark:text-[#F2F0EB]">Budget Picks</h2>
-            <p class="text-xs text-[#1A1C22]/65 dark:text-[#F2F0EB]/65">Thoughtful everyday value finds</p>
+            <h2 class="font-display text-2xl font-bold text-[var(--wg-text)]">Budget Picks</h2>
+            <p class="text-xs text-[var(--wg-muted)]">Useful everyday finds at fair prices</p>
           </div>
-          <a href="/collections/budget-picks" class="text-sm font-medium text-[#4F6FAE] hover:underline dark:text-[#9BB8E8]">
+          <a href="/collections/budget-picks" class="text-sm font-medium text-[var(--wg-link)] hover:underline">
             View all
           </a>
         </div>
@@ -116,8 +116,8 @@ const categories = getCategoriesFromProducts(products);
     {giftIdeas.length > 0 && (
       <section>
         <div class="mb-5 flex items-center justify-between">
-          <h2 class="font-display text-2xl font-semibold text-[#1A1C22] dark:text-[#F2F0EB]">Gift Ideas</h2>
-          <a href="/collections/gift-ideas" class="text-sm font-medium text-[#4F6FAE] hover:underline dark:text-[#9BB8E8]">
+          <h2 class="font-display text-2xl font-bold text-[var(--wg-text)]">Gift Ideas</h2>
+          <a href="/collections/gift-ideas" class="text-sm font-medium text-[var(--wg-link)] hover:underline">
             View all
           </a>
         </div>
@@ -129,16 +129,16 @@ const categories = getCategoriesFromProducts(products);
 
     <!-- Shop by Category -->
     <section>
-      <h2 class="mb-5 font-display text-2xl font-semibold text-[#1A1C22] dark:text-[#F2F0EB]">
+      <h2 class="mb-5 font-display text-2xl font-bold text-[var(--wg-text)]">
         Shop by Category
       </h2>
       <div class="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-6">
         {categories.map((cat) => (
           <a
             href={`/category/${cat.slug}`}
-            class="group overflow-hidden rounded-2xl border border-black/10 bg-white p-3 text-center transition-all hover:-translate-y-0.5 hover:shadow-md dark:border-white/10 dark:bg-[#181B22]"
+            class="wg-card wg-card-hover group overflow-hidden p-3 text-center transition-all hover:-translate-y-0.5"
           >
-            <div class="aspect-square overflow-hidden rounded-xl bg-black/5 dark:bg-white/5">
+            <div class="aspect-square overflow-hidden rounded-lg bg-black/5 dark:bg-white/5">
               <img
                 src={cat.image}
                 alt={cat.name}
@@ -146,8 +146,8 @@ const categories = getCategoriesFromProducts(products);
                 class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
               />
             </div>
-            <p class="mt-2.5 text-sm font-semibold text-[#1A1C22] dark:text-[#F2F0EB]">{cat.name}</p>
-            <p class="text-xs text-[#4F6FAE] dark:text-[#9BB8E8]">{cat.count} {cat.count === 1 ? 'item' : 'items'}</p>
+            <p class="mt-2.5 text-sm font-semibold text-[var(--wg-text)]">{cat.name}</p>
+            <p class="text-xs text-[var(--wg-link)]">{cat.count} {cat.count === 1 ? 'item' : 'items'}</p>
           </a>
         ))}
       </div>
@@ -171,10 +171,13 @@ const categories = getCategoriesFromProducts(products);
 
 <style is:global>
   .hero-swiper .swiper-pagination-bullet {
-    background: rgba(242, 240, 235, 0.45);
+    background: rgba(46, 42, 43, 0.25);
     opacity: 1;
   }
+  .dark .hero-swiper .swiper-pagination-bullet {
+    background: rgba(250, 243, 234, 0.4);
+  }
   .hero-swiper .swiper-pagination-bullet-active {
-    background: #e8c9a0;
+    background: var(--wg-btn);
   }
 </style>

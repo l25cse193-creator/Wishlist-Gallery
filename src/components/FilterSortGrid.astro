@@ -12,11 +12,11 @@ const { title, subtitle, products } = Astro.props;
 ---
 
 <section class="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
-  <div class="mb-6 flex flex-col gap-4 border-b border-black/10 pb-6 sm:flex-row sm:items-end sm:justify-between dark:border-white/10">
+  <div class="mb-6 flex flex-col gap-4 border-b border-[var(--wg-border)] pb-6 sm:flex-row sm:items-end sm:justify-between">
     <div>
-      <h1 class="font-display text-3xl font-semibold text-[#1A1C22] dark:text-[#F2F0EB]">{title}</h1>
+      <h1 class="font-display text-3xl font-bold text-[var(--wg-text)]">{title}</h1>
       {subtitle && (
-        <p class="mt-1 text-sm text-[#1A1C22]/70 dark:text-[#F2F0EB]/70">{subtitle}</p>
+        <p class="mt-1 text-sm text-[var(--wg-muted)]">{subtitle}</p>
       )}
     </div>
 
@@ -24,10 +24,10 @@ const { title, subtitle, products } = Astro.props;
       <label for="filter-badge" class="sr-only">Filter by badge</label>
       <select
         id="filter-badge"
-        class="h-10 rounded-xl border border-black/15 bg-white px-3 text-xs font-medium text-[#1A1C22] outline-none dark:border-white/15 dark:bg-[#181B22] dark:text-[#F2F0EB]"
+        class="h-10 rounded-xl border border-[var(--wg-border)] bg-[var(--wg-surface)] px-3 text-xs font-medium text-[var(--wg-text)] outline-none"
       >
         <option value="all">All Badges</option>
-        <option value="Editor's Pick">Editor's Pick</option>
+        <option value="Editor's Pick">Staff Pick</option>
         <option value="Top Rated">Top Rated</option>
         <option value="Budget Pick">Budget Pick</option>
         <option value="Gift Idea">Gift Idea</option>
@@ -36,7 +36,7 @@ const { title, subtitle, products } = Astro.props;
       <label for="filter-tier" class="sr-only">Filter by price tier</label>
       <select
         id="filter-tier"
-        class="h-10 rounded-xl border border-black/15 bg-white px-3 text-xs font-medium text-[#1A1C22] outline-none dark:border-white/15 dark:bg-[#181B22] dark:text-[#F2F0EB]"
+        class="h-10 rounded-xl border border-[var(--wg-border)] bg-[var(--wg-surface)] px-3 text-xs font-medium text-[var(--wg-text)] outline-none"
       >
         <option value="all">All Tiers</option>
         <option value="Budget">Budget</option>
@@ -47,7 +47,7 @@ const { title, subtitle, products } = Astro.props;
       <label for="sort-select" class="sr-only">Sort products</label>
       <select
         id="sort-select"
-        class="h-10 rounded-xl border border-black/15 bg-white px-3 text-xs font-medium text-[#1A1C22] outline-none dark:border-white/15 dark:bg-[#181B22] dark:text-[#F2F0EB]"
+        class="h-10 rounded-xl border border-[var(--wg-border)] bg-[var(--wg-surface)] px-3 text-xs font-medium text-[var(--wg-text)] outline-none"
       >
         <option value="newest">Newest First</option>
         <option value="az">Title: A–Z</option>
@@ -57,14 +57,14 @@ const { title, subtitle, products } = Astro.props;
   </div>
 
   {products.length === 0 ? (
-    <div class="rounded-2xl border border-black/10 bg-white p-12 text-center dark:border-white/10 dark:bg-[#181B22]">
-      <p class="font-display text-xl font-semibold">No products found here yet.</p>
-      <p class="mt-2 text-sm text-[#1A1C22]/70 dark:text-[#F2F0EB]/70">
+    <div class="wg-card p-12 text-center">
+      <p class="font-display text-xl font-semibold text-[var(--wg-text)]">No products found here yet.</p>
+      <p class="mt-2 text-sm text-[var(--wg-muted)]">
         Check back soon — new curated finds are added regularly.
       </p>
       <a
         href="/"
-        class="mt-5 inline-flex h-11 items-center rounded-xl bg-[#E8C9A0] px-5 text-sm font-semibold text-[#1A1C22]"
+        class="wg-btn-primary mt-5 inline-flex h-11 items-center px-6 text-sm"
       >
         Back to Home
       </a>
@@ -77,7 +77,7 @@ const { title, subtitle, products } = Astro.props;
       >
         {products.map((p) => <ProductCard product={p} />)}
       </div>
-      <p id="filter-empty" class="mt-8 hidden text-center text-sm text-[#1A1C22]/70 dark:text-[#F2F0EB]/70">
+      <p id="filter-empty" class="mt-8 hidden text-center text-sm text-[var(--wg-muted)]">
         No products match the selected filters.
       </p>
     </>

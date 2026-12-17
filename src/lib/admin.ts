@@ -26,7 +26,7 @@ export async function signInAdmin(email: string, password: string) {
   const result = await signInWithEmailAndPassword(auth, email.trim(), password);
   if (!isAuthorizedAdmin(result.user.email)) {
     await signOut(auth);
-    throw new Error(`Access denied for ${result.user.email}. Only ${ADMIN_EMAIL} is authorized.`);
+    throw new Error('Access denied. This account is not authorized for admin access.');
   }
   return result.user;
 }

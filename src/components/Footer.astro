@@ -9,29 +9,36 @@ const rawSubstack =
 const substackEmbedUrl = `${rawSubstack.replace(/\/+$/, '')}/embed`;
 ---
 
-<footer class="mt-20 border-t border-black/10 bg-white/60 dark:border-white/10 dark:bg-[#181B22]/60">
+<footer class="mt-20 border-t border-[var(--wg-footer-border)] bg-[var(--wg-footer-bg)] text-[var(--wg-footer-text)]">
   <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6">
     <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
       <!-- Brand & Disclosure -->
       <div class="space-y-3">
-        <a href="/" class="font-display text-xl font-semibold text-[#1A1C22] dark:text-[#F2F0EB]">
-          Gloss Gallery
+        <a href="/" class="inline-flex items-center gap-2.5">
+          <img
+            src="/logo.png"
+            alt="Wishlist Gallery"
+            class="h-9 w-9 rounded-lg bg-white object-contain p-0.5"
+          />
+          <span class="font-display text-xl font-bold text-[var(--wg-footer-text)]">
+            Wishlist Gallery
+          </span>
         </a>
-        <p class="text-sm leading-relaxed text-[#1A1C22]/75 dark:text-[#F2F0EB]/75">
-          Curated, aesthetic finds across home, beauty, tech, and everyday lifestyle — handpicked with care.
+        <p class="text-sm leading-relaxed text-[var(--wg-footer-muted)]">
+          Useful, affordable finds for everyday life, picked so you don't have to scroll.
         </p>
         <div class="flex items-center gap-3 pt-1">
           <a
             href={pinterestUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex h-10 items-center rounded-lg border border-black/10 px-3 text-xs font-medium text-[#4F6FAE] hover:bg-black/5 dark:border-white/10 dark:text-[#9BB8E8] dark:hover:bg-white/5"
+            class="inline-flex h-10 items-center rounded-full border border-[var(--wg-footer-border)] px-4 text-xs font-medium text-[var(--wg-footer-text)] transition-colors hover:bg-white/10"
           >
             Pinterest
           </a>
           <a
             href={`mailto:${contactEmail}`}
-            class="inline-flex h-10 items-center rounded-lg border border-black/10 px-3 text-xs font-medium text-[#4F6FAE] hover:bg-black/5 dark:border-white/10 dark:text-[#9BB8E8] dark:hover:bg-white/5"
+            class="inline-flex h-10 items-center rounded-full border border-[var(--wg-footer-border)] px-4 text-xs font-medium text-[var(--wg-footer-text)] transition-colors hover:bg-white/10"
           >
             Email Us
           </a>
@@ -40,30 +47,30 @@ const substackEmbedUrl = `${rawSubstack.replace(/\/+$/, '')}/embed`;
 
       <!-- Information Links -->
       <div>
-        <h3 class="mb-3 text-sm font-semibold uppercase tracking-wider text-[#1A1C22] dark:text-[#F2F0EB]">
+        <h3 class="wg-label mb-3 font-semibold text-[var(--wg-footer-text)]">
           Information
         </h3>
-        <ul class="space-y-2 text-sm text-[#1A1C22]/80 dark:text-[#F2F0EB]/80">
-          <li><a href="/about" class="hover:text-[#4F6FAE] dark:hover:text-[#9BB8E8]">About Us</a></li>
-          <li><a href="/affiliate-disclosure" class="hover:text-[#4F6FAE] dark:hover:text-[#9BB8E8]">Affiliate Disclosure</a></li>
-          <li><a href="/privacy-policy" class="hover:text-[#4F6FAE] dark:hover:text-[#9BB8E8]">Privacy Policy</a></li>
-          <li><a href="/faq" class="hover:text-[#4F6FAE] dark:hover:text-[#9BB8E8]">FAQ</a></li>
-          <li><a href="/contact" class="hover:text-[#4F6FAE] dark:hover:text-[#9BB8E8]">Contact</a></li>
+        <ul class="space-y-2 text-sm text-[var(--wg-footer-muted)]">
+          <li><a href="/about" class="hover:text-[var(--wg-soft)]">About Us</a></li>
+          <li><a href="/affiliate-disclosure" class="hover:text-[var(--wg-soft)]">Affiliate Disclosure</a></li>
+          <li><a href="/privacy-policy" class="hover:text-[var(--wg-soft)]">Privacy Policy</a></li>
+          <li><a href="/faq" class="hover:text-[var(--wg-soft)]">FAQ</a></li>
+          <li><a href="/contact" class="hover:text-[var(--wg-soft)]">Contact</a></li>
         </ul>
       </div>
 
       <!-- Newsletter Box (Substack Embed) -->
       <div id="footer-newsletter">
-        <h3 class="mb-3 text-sm font-semibold uppercase tracking-wider text-[#1A1C22] dark:text-[#F2F0EB]">
+        <h3 class="wg-label mb-3 font-semibold text-[var(--wg-footer-text)]">
           Weekly Curated Picks
         </h3>
-        <p class="mb-3 text-xs text-[#1A1C22]/70 dark:text-[#F2F0EB]/70">
-          Get our newest finds delivered to your inbox. (Newsletter links always point to Gloss Gallery pages.)
+        <p class="mb-3 text-xs text-[var(--wg-footer-muted)]">
+          Get our newest finds delivered to your inbox. (Newsletter links always point to Wishlist Gallery pages.)
         </p>
-        <div class="overflow-hidden rounded-xl border border-black/10 bg-white dark:border-white/15">
+        <div class="overflow-hidden rounded-xl border border-[var(--wg-footer-border)] bg-white">
           <iframe
             src={substackEmbedUrl}
-            title="Subscribe to Gloss Gallery on Substack"
+            title="Subscribe to Wishlist Gallery on Substack"
             width="100%"
             height="150"
             style="background: white; border: 0; overflow: hidden;"
@@ -74,11 +81,11 @@ const substackEmbedUrl = `${rawSubstack.replace(/\/+$/, '')}/embed`;
 
       <!-- Suggest a Product Form -->
       <div>
-        <h3 class="mb-3 text-sm font-semibold uppercase tracking-wider text-[#1A1C22] dark:text-[#F2F0EB]">
+        <h3 class="wg-label mb-3 font-semibold text-[var(--wg-footer-text)]">
           Suggest a Product
         </h3>
-        <p class="mb-3 text-xs text-[#1A1C22]/70 dark:text-[#F2F0EB]/70">
-          Spotted something we should review? Send the link to our editors.
+        <p class="mb-3 text-xs text-[var(--wg-footer-muted)]">
+          Spotted something useful? Share the link with us below.
         </p>
         <form id="suggest-product-form" class="space-y-2" novalidate>
           <label for="suggest-url" class="sr-only">Product link</label>
@@ -89,14 +96,14 @@ const substackEmbedUrl = `${rawSubstack.replace(/\/+$/, '')}/embed`;
             maxlength="500"
             required
             placeholder="https://www.amazon.com/dp/..."
-            class="h-11 w-full rounded-xl border border-black/15 bg-white px-3 text-sm text-[#1A1C22] outline-none focus:ring-2 focus:ring-[#E8C9A0] dark:border-white/15 dark:bg-[#0F1115] dark:text-[#F2F0EB]"
+            class="h-11 w-full rounded-xl border border-[var(--wg-footer-border)] bg-white px-3 text-sm text-[#2E2A2B] placeholder:text-[#6B6264] outline-none focus:ring-2 focus:ring-[var(--wg-soft)]"
           />
           <div class="flex gap-2">
             <label for="suggest-platform" class="sr-only">Platform</label>
             <select
               id="suggest-platform"
               name="platform"
-              class="h-11 rounded-xl border border-black/15 bg-white px-3 py-2 text-xs font-medium leading-normal text-[#1A1C22] outline-none dark:border-white/15 dark:bg-[#0F1115] dark:text-[#F2F0EB]"
+              class="h-11 rounded-xl border border-[var(--wg-footer-border)] bg-white px-3 py-2 text-xs font-medium leading-normal text-[#2E2A2B] outline-none"
             >
               <option value="amazon">Amazon</option>
               <option value="other">Other platform</option>
@@ -104,7 +111,7 @@ const substackEmbedUrl = `${rawSubstack.replace(/\/+$/, '')}/embed`;
             <button
               type="submit"
               id="suggest-submit-btn"
-              class="h-11 flex-1 rounded-xl bg-[#E8C9A0] px-4 text-sm font-semibold text-[#1A1C22] transition-colors hover:bg-[#DFBA88] cursor-pointer"
+              class="wg-btn-primary h-11 flex-1 px-4 text-sm cursor-pointer"
             >
               Submit
             </button>
@@ -115,11 +122,14 @@ const substackEmbedUrl = `${rawSubstack.replace(/\/+$/, '')}/embed`;
     </div>
 
     <!-- Mandatory Amazon Associate Disclosure -->
-    <div class="mt-10 border-t border-black/10 pt-6 text-center text-xs text-[#1A1C22]/70 dark:border-white/10 dark:text-[#F2F0EB]/70 space-y-1">
-      <p class="font-medium text-[#1A1C22] dark:text-[#F2F0EB]">
+    <div class="mt-10 border-t border-[var(--wg-footer-border)] pt-6 text-center text-xs text-[var(--wg-footer-muted)] space-y-1.5">
+      <p class="font-medium text-[var(--wg-footer-text)]">
         As an Amazon Associate I earn from qualifying purchases.
       </p>
-      <p>&copy; {new Date().getFullYear()} Gloss Gallery. All rights reserved.</p>
+      <p>
+        Wishlist Gallery is an independent curation site. We are not owned by or affiliated with Amazon.
+      </p>
+      <p>&copy; {new Date().getFullYear()} Wishlist Gallery. All rights reserved.</p>
     </div>
   </div>
 </footer>
@@ -138,7 +148,7 @@ const substackEmbedUrl = `${rawSubstack.replace(/\/+$/, '')}/embed`;
     e.preventDefault();
     if (!urlInput || !platformSelect || !feedbackEl || !submitBtn) return;
 
-    feedbackEl.classList.remove('hidden', 'text-red-500', 'text-[#4F6FAE]', 'dark:text-[#9BB8E8]');
+    feedbackEl.classList.remove('hidden', 'text-red-300', 'text-[#F2C9C4]');
     submitBtn.disabled = true;
     submitBtn.textContent = 'Sending...';
 
@@ -149,16 +159,16 @@ const substackEmbedUrl = `${rawSubstack.replace(/\/+$/, '')}/embed`;
       );
 
       if (res.ok) {
-        feedbackEl.textContent = "Thanks, we'll check it out!";
-        feedbackEl.classList.add('text-[#4F6FAE]', 'dark:text-[#9BB8E8]');
+        feedbackEl.textContent = "Thanks, we'll take a look!";
+        feedbackEl.classList.add('text-[#F2C9C4]');
         suggestForm.reset();
       } else {
         feedbackEl.textContent = res.error || 'Could not submit suggestion.';
-        feedbackEl.classList.add('text-red-500');
+        feedbackEl.classList.add('text-red-300');
       }
     } catch {
       feedbackEl.textContent = 'Network error. Please try again shortly.';
-      feedbackEl.classList.add('text-red-500');
+      feedbackEl.classList.add('text-red-300');
     } finally {
       submitBtn.disabled = false;
       submitBtn.textContent = 'Submit';
