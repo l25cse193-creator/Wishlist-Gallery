@@ -25,7 +25,7 @@ const {
   jsonLd,
 } = Astro.props;
 
-const siteBase = Astro.site || 'https://glossgallery.pages.dev';
+const siteBase = Astro.site || 'https://wishlist-gallery.pages.dev';
 const canonicalUrl = new URL(Astro.url.pathname, siteBase).toString();
 const ogImageUrl = image ? new URL(image, siteBase).toString() : undefined;
 const cfToken = import.meta.env.PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN;

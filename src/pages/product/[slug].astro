@@ -19,7 +19,7 @@ export async function getStaticPaths() {
 
 const { product, related } = Astro.props;
 const outboundUrl = product.affiliateLink;
-const pageUrl = new URL(Astro.url.pathname, Astro.site || 'https://glossgallery.pages.dev').toString();
+const pageUrl = new URL(Astro.url.pathname, Astro.site || 'https://wishlist-gallery.pages.dev').toString();
 const displayBadge = product.badge === "Editor's Pick" ? 'Staff Pick' : product.badge;
 
 // JSON-LD Product Schema (omits price per Amazon Associates Participation Requirements)
